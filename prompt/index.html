@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ton prompt est servi 🍸 · Le Biz Bar</title>
+<meta name="description" content="Le prompt qui a lancé mon studio de création de contenus sur Claude, offert. Et la suite t'attend en cuisine au Biztrot.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--o:#FC4F00;--s:#C9CCD1;--bg:#0B0B0B;--card:#161616;--line:#2A2A2A;--cream:#f4f1ea}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#fff;font-family:'Inter',sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:.5px;line-height:1.08;font-weight:400}
+h2{font-size:clamp(1.9rem,5.4vw,3rem);margin-bottom:14px}
+.o{color:var(--o)} .c{text-align:center}
+.k{background:var(--o);color:#fff;padding:0 .22em;border-radius:.16em;white-space:nowrap}
+section{padding:80px 0;position:relative}
+.lead{color:#cfcfcf;font-size:1.08rem;max-width:640px;margin:0 auto}
+.pill{display:inline-block;border:1px solid var(--o);color:var(--o);background:rgba(252,79,0,.08);border-radius:99px;padding:6px 18px;font-family:'Anton',sans-serif;letter-spacing:2px;text-transform:uppercase;font-size:.8rem}
+.neon{font-family:'Anton',sans-serif;color:#fff;text-shadow:0 0 6px #fff,0 0 18px var(--o),0 0 42px var(--o),0 0 80px rgba(252,79,0,.6)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--o);color:#fff;text-decoration:none;border:0;border-radius:14px;padding:18px 30px;font-family:'Anton',sans-serif;letter-spacing:1.2px;text-transform:uppercase;font-size:1.05rem;line-height:1.25;cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden;text-align:center}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 34px rgba(252,79,0,.45)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+
+/* haut */
+.top{display:flex;justify-content:space-between;align-items:center;max-width:860px;margin:0 auto;padding:20px 22px}
+.logo{font-family:'Anton',sans-serif;letter-spacing:2px;font-size:1.1rem;color:#fff;text-decoration:none}
+.top a.small{color:#999;font-size:.88rem;text-decoration:none}
+.top a.small:hover{color:var(--o)}
+
+/* hero */
+.hero{padding:40px 0 30px;background:radial-gradient(ellipse at 50% -20%,rgba(252,79,0,.2),transparent 60%)}
+.hero h1{font-size:clamp(2.4rem,7vw,4rem);margin:18px 0 14px}
+.steps{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:10px 18px;font-size:.92rem;font-weight:600}
+.step b{color:var(--o);font-family:'Anton',sans-serif;font-weight:400;margin-right:6px}
+
+/* prompt */
+.prompt{margin:34px auto 0;max-width:760px;background:#121212;border:2px solid var(--line);border-left:6px solid var(--o);border-radius:16px;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.prompt-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.prompt-head span{font-family:'Anton',sans-serif;letter-spacing:2px;text-transform:uppercase;color:#aaa;font-size:.85rem}
+.copy{background:var(--o);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-family:'Anton',sans-serif;letter-spacing:1px;text-transform:uppercase;font-size:.85rem;cursor:pointer;transition:background .2s,transform .2s}
+.copy:hover{transform:translateY(-2px)}
+.copy.ok{background:#2d9c5a}
+.prompt-body{padding:22px 24px 26px;font-size:1rem;line-height:1.75;color:#e6e6e6;white-space:pre-wrap}
+.prompt-body .f{color:var(--o);font-weight:600}
+.tip{max-width:760px;margin:14px auto 0;color:#999;font-size:.9rem}
+
+/* apéro / plat */
+.apero{background:#0f0f0f;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.big-q{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(1.6rem,4.4vw,2.4rem);line-height:1.2;margin:26px auto 0;max-width:700px}
+.menu{text-align:left;margin:40px auto 0;max-width:760px;background:var(--cream);color:#161616;border-radius:10px;padding:46px 40px 34px;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.menu::before{content:"";position:absolute;inset:12px;border:2px solid #161616;border-radius:4px;pointer-events:none}
+.menu::after{content:"";position:absolute;inset:19px;border:1px solid #161616;border-radius:2px;pointer-events:none}
+.menu .kick{text-align:center;font-weight:800;letter-spacing:6px;text-transform:uppercase;font-size:.8rem;color:#777}
+.menu h3{text-align:center;font-size:2.4rem;margin:8px 0 22px}
+.mi{display:flex;gap:16px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed #c9c3b6;font-size:1rem}
+.mi:last-child{border:0}
+.mi .n{font-family:'Anton',sans-serif;color:var(--o);font-size:1.6rem;line-height:1;min-width:34px}
+.mi b{display:block;font-size:1.05rem}
+.mi small{color:#555;font-size:.92rem}
+.lock{display:inline-block;margin-left:6px;font-size:.8rem}
+.peek{display:flex;gap:14px;justify-content:center;margin:40px auto 0;max-width:640px}
+.peek img{width:31%;border-radius:10px;border:1px solid var(--line);box-shadow:0 14px 30px rgba(0,0,0,.5);transition:transform .35s}
+.peek img:nth-child(1){transform:rotate(-4deg)} .peek img:nth-child(3){transform:rotate(4deg)}
+.peek img:hover{transform:translateY(-8px) scale(1.04)}
+
+/* avant / après */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
+.ba > div{border-radius:18px;padding:26px 24px}
+.ba .av{background:#141414;border:1px solid var(--line);color:#9a9a9a}
+.ba .ap{background:linear-gradient(160deg,#2a1206,#160903);border:2px solid var(--o)}
+.ba h3{font-size:1.5rem;margin-bottom:12px}
+.ba p{margin:9px 0;font-size:.98rem}
+.ba .ap p::before{content:"✓ ";color:var(--o);font-weight:800}
+.ba .av p::before{content:"✕ ";color:#666;font-weight:800}
+
+/* bonus */
+.bonus{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.bonus div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;font-size:.95rem;color:#d0d0d0}
+.bonus .e{font-size:1.8rem;display:block;margin-bottom:6px}
+.bonus b{color:#fff;display:block;margin-bottom:4px}
+
+/* addition */
+.addition{background:radial-gradient(ellipse at 50% 0%,rgba(252,79,0,.16),transparent 60%),#0f0f0f;border-top:1px solid var(--line)}
+.ticket{max-width:480px;margin:36px auto 0;background:var(--cream);color:#161616;border-radius:6px;padding:32px 30px 26px;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.55);transform:rotate(-1deg)}
+.ticket::before,.ticket::after{content:"";position:absolute;left:0;right:0;height:14px;background:radial-gradient(circle at 7px 0,transparent 7px,var(--cream) 7.5px) repeat-x;background-size:14px 14px}
+.ticket::before{top:-13px;transform:rotate(180deg)} .ticket::after{bottom:-13px}
+.ticket .line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #c9c3b6;font-size:.93rem}
+.ticket .line span:last-child{color:#2d7a2d;font-weight:700;white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px}
+.total .old{text-decoration:line-through;color:#999;font-size:1.15rem}
+.total .now{font-family:'Anton',sans-serif;font-size:3.2rem;color:var(--o);line-height:1}
+.cd{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.cd div{background:#161616;border-radius:8px;padding:6px 10px;min-width:56px;text-align:center;line-height:1.1}
+.cd b{display:block;font-family:'Anton',sans-serif;color:var(--o);font-size:1.4rem;font-weight:400}
+.cd small{font-size:.6rem;letter-spacing:1px;text-transform:uppercase;color:#aaa}
+.final-cta{max-width:560px;margin:40px auto 0;text-align:center}
+.final-cta .btn{width:100%;font-size:1.1rem;padding:20px 24px}
+.under{color:#8a8a8a;font-size:.86rem;margin-top:12px}
+.under a{color:#bbb}
+footer{border-top:1px solid var(--line);padding:30px 22px;text-align:center;color:#777;font-size:.82rem}
+footer a{color:#999}
+@media(max-width:720px){.ba,.bonus{grid-template-columns:1fr} section{padding:60px 0} .menu{padding:40px 24px 26px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="top"><a class="logo" href="../index.html">🪩 LE BIZ <span class="o">BAR</span></a><a class="small" href="../index.html">Découvrir le Biztrot →</a></div>
+
+<!-- HERO -->
+<header class="hero c">
+  <div class="wrap">
+    <span class="pill">🍸 Offert par la maison</span>
+    <h1>Ton prompt est <span class="neon">servi</span></h1>
+    <p class="lead">Le prompt qui a lancé mon studio de création de contenus sur Claude. Celui grâce auquel j'ai sorti <b>+70 reels en moins d'une heure</b>, après 2 mois sans poster.</p>
+    <div class="steps">
+      <div class="step"><b>1</b>Copie le prompt</div>
+      <div class="step"><b>2</b>Colle-le dans Claude</div>
+      <div class="step"><b>3</b>Remplace tout ce qui est en orange</div>
+    </div>
+  </div>
+</header>
+
+<!-- LE PROMPT -->
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="prompt rv">
+      <div class="prompt-head"><span>Ton prompt de départ</span><button class="copy" id="copy">📋 Copier le prompt</button></div>
+      <div class="prompt-body" id="prompt">Ici tu seras le PDG d'un studio de création de contenu dédié à mon entreprise <span class="f">[nom de ton business]</span>. Le studio a plusieurs pôles : <span class="f">[montage vidéo, carrousels, tunnels de vente, stories à la une, ressources]</span>.
+
+Mon business : <span class="f">[ce que tu fais, en 2 phrases]</span>.
+Mes offres : <span class="f">[offre 1 + prix], [offre 2 + prix]</span>.
+Ma cible : <span class="f">[qui elle est, ses galères, ce qu'elle veut]</span>.
+Mon objectif sur Instagram : <span class="f">[ex. faire entrer des clientes dans mon offre d'entrée]</span>.
+Mon identité : couleurs <span class="f">[tes codes couleur]</span>, polices <span class="f">[titres / texte]</span>, ton <span class="f">[ex. tutoiement, oral, humour]</span>. Ce que je ne fais JAMAIS : <span class="f">[ex. pas de jargon, pas de tirets]</span>.</div>
+    </div>
+    <p class="tip c">💡 Plus tu es précise dans les crochets, moins tu corriges après.</p>
+  </div>
+</section>
+
+<!-- L'APÉRO / LE PLAT -->
+<section class="apero">
+  <div class="wrap c">
+    <span class="pill rv">👀 Petite confidence entre nous</span>
+    <h2 class="rv" style="margin-top:16px">Ce prompt, c'est <span class="o">l'apéro</span>.</h2>
+    <p class="lead rv">Avec lui, Claude sait <b>QUI</b> tu es. Mais il ne sait pas encore <b>COMMENT</b> bosser pour toi.</p>
+    <p class="big-q rv">Résultat sans la suite&nbsp;? Il part en freestyle, tu corriges pendant des heures… <span class="o">et tu lâches au 3e essai.</span></p>
+
+    <div class="menu rv">
+      <div class="kick">Le plat de résistance</div>
+      <h3>Ce qui t'attend en cuisine 👩🏽‍🍳</h3>
+      <div class="mi"><span class="n">2</span><div><b>Les règles de ton studio <span class="lock">🔒</span></b><small>La 2e partie du prompt : pour qu'il exécute, attende ton go et ne te sorte plus jamais un planning que t'as pas demandé.</small></div></div>
+      <div class="mi"><span class="n">3</span><div><b>Le recadrage qui change tout <span class="lock">🔒</span></b><small>LA phrase à lui dire dès le 1er jour pour garder la main sur ta stratégie.</small></div></div>
+      <div class="mi"><span class="n">4</span><div><b>Tes rushs transformés en b-rolls <span class="lock">🔒</span></b><small>Comment j'ai obtenu +70 b-rolls de 8 secondes qui démarrent pile sur un geste, rangés par ambiance.</small></div></div>
+      <div class="mi"><span class="n">5</span><div><b>Ton style de reel trouvé en 1 test <span class="lock">🔒</span></b><small>La méthode pour valider ton look une fois… et ne plus jamais y repenser.</small></div></div>
+      <div class="mi"><span class="n">6</span><div><b>Tes carrousels, stories, pages de vente et ressources <span class="lock">🔒</span></b><small>Ton studio complet, à tes couleurs, pôle par pôle.</small></div></div>
+      <div class="mi"><span class="n">7</span><div><b>Tes légendes écrites comme TOI <span class="lock">🔒</span></b><small>Comment je l'ai entraîné à écrire avec mes expressions, mes emojis et mes CTA.</small></div></div>
+      <div class="mi"><span class="n">+</span><div><b>La check-list cochable et mes 5 règles d'or <span class="lock">🔒</span></b><small>Pour avancer étape par étape sans rien oublier.</small></div></div>
+    </div>
+
+    <div class="peek rv">
+      <img src="../assets/guide-couverture.jpg" alt="Le guide du studio">
+      <img src="../assets/guide-prompt.jpg" alt="La suite du prompt">
+      <img src="../assets/guide-checklist.jpg" alt="La check-list">
+    </div>
+  </div>
+</section>
+
+<!-- AVANT / APRÈS -->
+<section>
+  <div class="wrap">
+    <h2 class="c rv">Avec juste le prompt, <span class="o">ou avec ton studio complet</span></h2>
+    <div class="ba">
+      <div class="av rv"><h3>Juste le prompt</h3>
+        <p>Tu bricoles, tu corriges, tu recommences</p>
+        <p>3 heures pour un seul post</p>
+        <p>Un contenu qui ressemble à tout le monde</p>
+        <p>Tu lâches au premier coup de flemme</p></div>
+      <div class="ap rv"><h3>Ton studio complet</h3>
+        <p>Un studio qui exécute pendant que tu gères ton biz</p>
+        <p>1 heure pour toute ta semaine de contenu</p>
+        <p>Des reels, carrousels et légendes qui te ressemblent</p>
+        <p>Tu postes même les jours de flemme</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BONUS BIZTROT -->
+<section style="padding-top:0">
+  <div class="wrap c">
+    <h2 class="rv">Et en bonus, <span class="o">t'es plus jamais seule</span></h2>
+    <p class="lead rv">Le guide complet t'attend dans la cuisine du Biztrot, le bar des entrepreneuses qui arrêtent de galérer seules.</p>
+    <div class="bonus">
+      <div class="rv"><span class="e">💬</span><b>Le comptoir Discord</b>Une équipe pour te remotiver, tous les jours</div>
+      <div class="rv"><span class="e">🌙</span><b>La BIZ NIGHT</b>Une soirée digitale par mois pour avancer en s'amusant</div>
+      <div class="rv"><span class="e">🔥</span><b>Le challenge collectif</b>Un objectif commun, on avance ensemble</div>
+    </div>
+  </div>
+</section>
+
+<!-- ADDITION -->
+<section class="addition" id="prix">
+  <div class="wrap c">
+    <span class="pill rv">🧾 L'addition</span>
+    <h2 class="rv" style="margin-top:16px">Moins cher qu'un <span class="o">Spritz</span> 🍹</h2>
+    <p class="lead rv">Paiement unique, accès à vie. Et ton studio monté avant le week-end.</p>
+    <div class="ticket rv">
+      <div class="line"><span>✨ Le guide complet du studio (7 étapes)</span><span>inclus</span></div>
+      <div class="line"><span>👩🏽‍🍳 Toute la cuisine de ressources</span><span>inclus</span></div>
+      <div class="line"><span>💬 Le comptoir Discord</span><span>inclus</span></div>
+      <div class="line"><span>🌙 La BIZ NIGHT (soirée digitale)</span><span>inclus</span></div>
+      <div class="line"><span>🔥 Le challenge collectif</span><span>inclus</span></div>
+      <div class="total"><span class="old" data-prix="normal"></span><span class="now" data-prix="happy"></span></div>
+      <div class="cd" id="cd"></div>
+    </div>
+    <div class="final-cta rv">
+      <a href="../paiement/index.html" class="btn">🍸 J'entre dans le Biztrot pour créer mon studio de création de contenus</a>
+      <p class="under">Happy hour, paiement unique, accès immédiat · <a href="../index.html">Tout savoir sur le Biztrot</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>🪩 Le Biz Bar · <a href="https://www.instagram.com/leoni.bizbar" target="_blank" rel="noopener">@leoni.bizbar</a> · <a href="../index.html#legals">Mentions légales & CGV</a></footer>
+
+<script>
+const CONFIG = { prixNormal: 17, prixHappy: 7, finHappyHour: "2026-12-10T23:59:00" };
+const eur = n => n + ' €';
+document.querySelectorAll('[data-prix="normal"]').forEach(e => e.textContent = eur(CONFIG.prixNormal));
+document.querySelectorAll('[data-prix="happy"]').forEach(e => e.textContent = eur(CONFIG.prixHappy));
+
+// copier le prompt (texte brut, crochets compris)
+const btn = document.getElementById('copy');
+btn.addEventListener('click', async () => {
+  const txt = document.getElementById('prompt').innerText.trim();
+  try { await navigator.clipboard.writeText(txt); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  btn.textContent = '✓ Copié ! Colle-le dans Claude'; btn.classList.add('ok');
+  setTimeout(() => { btn.textContent = '📋 Copier le prompt'; btn.classList.remove('ok'); }, 3000);
+});
+
+// compte à rebours
+const end = new Date(CONFIG.finHappyHour).getTime(), cd = document.getElementById('cd'), p2 = n => String(n).padStart(2, '0');
+const tick = () => { let s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+  cd.innerHTML = [[Math.floor(s / 86400), 'jours'], [p2(Math.floor(s % 86400 / 3600)), 'heures'], [p2(Math.floor(s % 3600 / 60)), 'min'], [p2(s % 60), 'sec']]
+    .map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join(''); };
+tick(); setInterval(tick, 1000);
+
+// apparition au scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
