@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Bienvenue au Biztrot · Le Biz Bar</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--o:#FC4F00;--s:#C9CCD1}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0B0B0B;color:#fff;font-family:'Inter',sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2{font-family:'Anton',sans-serif;text-transform:uppercase;line-height:1.1;letter-spacing:.5px}
+.o{color:var(--o)}
+.scene{position:relative;min-height:100vh;overflow:hidden;perspective:1800px}
+.room{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 22px;
+  background:radial-gradient(ellipse at 50% 15%,rgba(252,79,0,.25),transparent 55%),radial-gradient(ellipse at 50% 100%,rgba(201,204,209,.08),transparent 60%),#0B0B0B}
+.content{max-width:640px;opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease;position:relative;z-index:2}
+.content.vis{opacity:1;transform:none}
+.pill{display:inline-block;border:1px solid var(--o);color:var(--o);background:rgba(252,79,0,.08);border-radius:99px;padding:6px 18px;font-family:'Anton',sans-serif;letter-spacing:2px;text-transform:uppercase;font-size:.8rem}
+.neon{font-family:'Anton',sans-serif;font-size:clamp(3rem,10vw,5.4rem);letter-spacing:3px;margin:20px 0 6px;
+  text-shadow:0 0 6px #fff,0 0 18px var(--o),0 0 42px var(--o),0 0 80px rgba(252,79,0,.6);animation:flick 5s infinite}
+@keyframes flick{0%,18%,22%,25%,53%,57%,100%{opacity:1}20%,24%,55%{opacity:.6;text-shadow:none}}
+h1{font-size:clamp(1.6rem,4.6vw,2.4rem);margin-bottom:18px}
+p{color:#d6d6d6;font-size:1.05rem;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--o);color:#fff;text-decoration:none;border-radius:12px;padding:18px 36px;font-family:'Anton',sans-serif;letter-spacing:1.5px;text-transform:uppercase;font-size:1.1rem;margin-top:14px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 34px rgba(252,79,0,.45)}
+.steps{text-align:left;max-width:520px;margin:34px auto 0;display:grid;gap:12px}
+.step{display:flex;gap:16px;align-items:flex-start;background:#161616;border:1px solid #2a2a2a;border-radius:14px;padding:16px 18px;font-size:.95rem;color:#ddd}
+.step .n{font-family:'Anton',sans-serif;color:var(--o);font-size:1.6rem;line-height:1;min-width:22px}
+.step b{color:#fff}
+.mini{color:#777;font-size:.82rem;margin-top:26px}
+/* portes */
+.door{position:fixed;top:0;height:100vh;height:100dvh;width:50%;z-index:10;background:linear-gradient(180deg,#1d1712,#120f0c);border:1px solid #2b241e;box-shadow:inset 0 0 60px rgba(0,0,0,.6);
+  transition:transform 1.6s cubic-bezier(.7,0,.3,1),opacity .8s ease .9s;display:flex;align-items:center;justify-content:center}
+.door.l{left:0;transform-origin:left;border-right:2px solid var(--o)} .door.r{right:0;transform-origin:right;border-left:2px solid var(--o)}
+.door .pl{border:2px solid var(--o);border-radius:14px;padding:20px 18px;text-align:center;background:rgba(252,79,0,.06);font-family:'Anton',sans-serif;letter-spacing:2px;color:var(--o)}
+.door .pl span{display:block;font-size:2.2rem;margin-bottom:6px}
+.door::after{content:"";position:absolute;top:50%;width:10px;height:10px;border-radius:50%;background:var(--s);box-shadow:0 0 8px rgba(255,255,255,.6)}
+.door.l::after{right:14px} .door.r::after{left:14px}
+.scene.open .door.l{transform:rotateY(-108deg)} .scene.open .door.r{transform:rotateY(108deg)}
+.scene.open .door{opacity:0;pointer-events:none}
+/* confettis */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="scene" id="scene">
+  <div class="room">
+    <div class="content" id="content">
+      <span class="pill">🪩 Paiement confirmé</span>
+      <div class="neon">CHEERS ! 🥂</div>
+      <h1>Bienvenue au <span class="o">Biztrot</span>,<br>ta place t'attend au comptoir.</h1>
+      <p>Merci d'avoir poussé la porte ! Tu viens de faire bien plus que rejoindre une communauté : tu viens de t'entourer d'entrepreneuses qui veulent VRAIMENT te voir réussir.</p>
+      <p>Ici, on s'entraide, on trinque aux victoires, on se remotive dans les coups durs... bref : on avance ensemble. 🫶🏽</p>
+      <a href="https://discord.gg/fBbnSVKbY" target="_blank" rel="noopener" class="btn">🚪 M'installer au comptoir</a>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><div><b>Rejoins le Discord</b> avec le bouton juste au-dessus. C'est notre comptoir, ouvert tous les jours.</div></div>
+        <div class="step"><span class="n">2</span><div><b>Présente-toi</b> : qui tu es, ce que tu fais, ton objectif du moment. On a hâte de te rencontrer !</div></div>
+        <div class="step"><span class="n">3</span><div><b>Note la prochaine BIZ NIGHT</b>, notre soirée digitale en visio : c'est la <b>BIZMAS 🎄</b>, notre Noël entre entrepreneuses, avec jeux, Secret Santa et cadeaux.</div></div>
+        <div class="step"><span class="n">4</span><div><b>Passe en cuisine 👩🏽‍🍳</b> : la cuisine de ressources t'attend, avec le guide du studio de création de contenus sur Claude.</div></div>
+      </div>
+      <p class="mini">Un souci pour entrer ? Écris-moi sur Instagram <a href="https://www.instagram.com/leoni.bizbar" target="_blank" rel="noopener" style="color:#FC4F00">@leoni.bizbar</a>, je t'ouvre la porte moi-même.</p>
+    </div>
+  </div>
+  <div class="door l"><div class="pl"><span>🍻</span>BIENVENUE</div></div>
+  <div class="door r"><div class="pl"><span>🪩</span>AU BIZTROT</div></div>
+</div>
+<script>
+// on reste en haut de page pendant l'ouverture des portes
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+scrollTo(0, 0); document.body.style.overflow = 'hidden';
+addEventListener('load', () => {
+  setTimeout(() => document.getElementById('scene').classList.add('open'), 700);
+  setTimeout(() => { document.body.style.overflow = ''; }, 2300);
+  setTimeout(() => { document.getElementById('content').classList.add('vis'); confetti(); }, 1500);
+});
+// pluie de confettis orange, silver et blanc
+function confetti() {
+  const c = document.getElementById('confetti'), x = c.getContext('2d'); let W, H;
+  const size = () => { W = c.width = innerWidth; H = c.height = innerHeight; }; size(); addEventListener('resize', size);
+  const cols = ['#FC4F00', '#ff9a5c', '#C9CCD1', '#ffffff', '#9a9da3'];
+  const ps = Array.from({ length: 160 }, () => ({ x: Math.random() * W, y: -20 - Math.random() * H, w: 6 + Math.random() * 6, h: 8 + Math.random() * 10,
+    vy: 2 + Math.random() * 3, vx: -1 + Math.random() * 2, r: Math.random() * 6, vr: -.15 + Math.random() * .3, c: cols[Math.floor(Math.random() * cols.length)] }));
+  const t0 = performance.now();
+  const step = t => { x.clearRect(0, 0, W, H); const fade = Math.max(0, 1 - (t - t0 - 4500) / 1500); x.globalAlpha = fade;
+    for (const p of ps) { p.y += p.vy; p.x += p.vx + Math.sin(p.y / 40); p.r += p.vr;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r))); x.restore(); }
+    if (fade > 0) requestAnimationFrame(step); else x.clearRect(0, 0, W, H); };
+  requestAnimationFrame(step);
+}
+</script>
+</body>
+</html>
