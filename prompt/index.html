@@ -51,6 +51,15 @@ section{padding:80px 0;position:relative}
 .prompt-body .f{color:var(--o);font-weight:600}
 .tip{max-width:760px;margin:14px auto 0;color:#999;font-size:.9rem}
 
+/* étapes suivantes : 3 flèches néon */
+.next{display:flex;flex-direction:column;align-items:center;gap:6px;margin:46px auto 0;text-decoration:none;width:max-content}
+.next-t{font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:3px;font-size:1.35rem;color:#fff;text-shadow:0 0 6px #fff,0 0 16px var(--o),0 0 36px var(--o)}
+.chev{display:flex;flex-direction:column;align-items:center;margin-top:4px}
+.chev i{display:block;width:30px;height:30px;border-right:5px solid #fff;border-bottom:5px solid #fff;transform:rotate(45deg);margin-top:-12px;
+  filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px var(--o)) drop-shadow(0 0 22px var(--o));opacity:.15;animation:chev 1.6s infinite}
+.chev i:nth-child(2){animation-delay:.2s} .chev i:nth-child(3){animation-delay:.4s}
+@keyframes chev{0%,100%{opacity:.15;transform:rotate(45deg) translate(-4px,-4px)}40%{opacity:1;transform:rotate(45deg) translate(2px,2px)}}
+
 /* apéro / plat */
 .apero{background:#0f0f0f;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .big-q{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(1.6rem,4.4vw,2.4rem);line-height:1.2;margin:26px auto 0;max-width:700px}
@@ -142,11 +151,15 @@ Mon objectif sur Instagram : <span class="f">[ex. faire entrer des clientes dans
 Mon identité : couleurs <span class="f">[tes codes couleur]</span>, polices <span class="f">[titres / texte]</span>, ton <span class="f">[ex. tutoiement, oral, humour]</span>. Ce que je ne fais JAMAIS : <span class="f">[ex. pas de jargon, pas de tirets]</span>.</div>
     </div>
     <p class="tip c">💡 Plus tu es précise dans les crochets, moins tu corriges après.</p>
+    <a href="#suite" class="next">
+      <span class="next-t">Étapes suivantes</span>
+      <span class="chev"><i></i><i></i><i></i></span>
+    </a>
   </div>
 </section>
 
 <!-- L'APÉRO / LE PLAT -->
-<section class="apero">
+<section class="apero" id="suite">
   <div class="wrap c">
     <span class="pill rv">👀 Petite confidence entre nous</span>
     <h2 class="rv" style="margin-top:16px">Ce prompt, c'est <span class="o">l'apéro</span>.</h2>
@@ -160,7 +173,7 @@ Mon identité : couleurs <span class="f">[tes codes couleur]</span>, polices <sp
       <div class="mi"><span class="n">3</span><div><b>Le recadrage qui change tout <span class="lock">🔒</span></b><small>LA phrase à lui dire dès le 1er jour pour garder la main sur ta stratégie.</small></div></div>
       <div class="mi"><span class="n">4</span><div><b>Tes rushs transformés en b-rolls <span class="lock">🔒</span></b><small>Comment j'ai obtenu +70 b-rolls de 8 secondes qui démarrent pile sur un geste, rangés par ambiance.</small></div></div>
       <div class="mi"><span class="n">5</span><div><b>Ton style de reel trouvé en 1 test <span class="lock">🔒</span></b><small>La méthode pour valider ton look une fois… et ne plus jamais y repenser.</small></div></div>
-      <div class="mi"><span class="n">6</span><div><b>Tes carrousels, stories, pages de vente et ressources <span class="lock">🔒</span></b><small>Ton studio complet, à tes couleurs, pôle par pôle.</small></div></div>
+      <div class="mi"><span class="n">6</span><div><b>Tes carrousels, stories, pages de vente et ressources <span class="lock">🔒</span></b><small>Ton studio complet, en local sur ton bureau, pôle par pôle.</small></div></div>
       <div class="mi"><span class="n">7</span><div><b>Tes légendes écrites comme TOI <span class="lock">🔒</span></b><small>Comment je l'ai entraîné à écrire avec mes expressions, mes emojis et mes CTA.</small></div></div>
       <div class="mi"><span class="n">+</span><div><b>La check-list cochable et mes 5 règles d'or <span class="lock">🔒</span></b><small>Pour avancer étape par étape sans rien oublier.</small></div></div>
     </div>
