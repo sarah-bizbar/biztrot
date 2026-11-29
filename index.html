@@ -354,7 +354,7 @@ footer a{color:#999}
           <button class="tab on" data-t="0">🎬 Vidéo</button>
           <button class="tab" data-t="1">🖼 Carrousels</button>
           <button class="tab" data-t="2">⭐ Stories</button>
-          <button class="tab" data-t="3">📚 Ressources</button>
+          <button class="tab" data-t="3">🎁 Freebies</button>
           <button class="tab" data-t="4">💸 Pages de vente</button>
         </div>
         <div class="panel" id="panel"></div>
@@ -699,7 +699,7 @@ const panels = [
   '<b>Pôle vidéo.</b> Tu lui donnes tes rushs, il les découpe en b-rolls de 8 secondes qui démarrent pile sur un geste, les range par ambiance... puis il incruste tes hooks dans TON style.',
   '<b>Pôle carrousels.</b> Tu lui envoies un sujet, il te livre les slides prêtes à poster, à tes couleurs et dans tes polices.',
   '<b>Pôle stories à la une.</b> Tes highlights Instagram, créés à partir de tes propres images et de tes textes.',
-  '<b>Pôle ressources.</b> Tes guides, tes check-lists, tes lead magnets… prêts à offrir ou à vendre, dans ton style. D\'ailleurs, le guide du studio que tu trouveras en cuisine sort de ce pôle. 😉',
+  '<b>Pôle freebies.</b> Tes guides, tes check-lists, tes lead magnets… prêts à offrir ou à vendre, dans ton style. D\'ailleurs, le guide du studio que tu trouveras en cuisine sort de ce pôle. 😉',
   '<b>Pôle tunnels de vente.</b> Tes pages de vente codées pour toi. D\'ailleurs... cette page-là sort aussi du studio. 😏'];
 const panel = document.getElementById('panel');
 const setTab = i => { panel.innerHTML = panels[i]; document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', +t.dataset.t === i)); };
