@@ -337,10 +337,10 @@ footer a{color:#999}
     </div>
     <div class="grid">
       <div class="rv">
-        <div class="phone"><video id="reel" src="assets/modele-1.mp4" poster="assets/modele-1-poster.jpg" autoplay muted playsinline></video></div>
+        <div class="phone"><video id="reel" src="assets/modele-2.mp4" poster="assets/modele-2-poster.jpg" autoplay muted playsinline></video></div>
         <div class="minis" id="minis">
-          <button class="mini on" data-m="1" aria-label="Reel 1"><img src="assets/modele-1-poster.jpg" alt=""></button>
-          <button class="mini" data-m="2" aria-label="Reel 2"><img src="assets/modele-2-poster.jpg" alt=""></button>
+          <button class="mini on" data-m="2" aria-label="Reel 1"><img src="assets/modele-2-poster.jpg" alt=""></button>
+          <button class="mini" data-m="1" aria-label="Reel 2"><img src="assets/modele-1-poster.jpg" alt=""></button>
           <button class="mini" data-m="3" aria-label="Reel 3"><img src="assets/modele-3-poster.jpg" alt=""></button>
           <button class="mini" data-m="4" aria-label="Reel 4"><img src="assets/modele-4-poster.jpg" alt=""></button>
           <button class="mini" data-m="5" aria-label="Reel 5"><img src="assets/modele-5-poster.jpg" alt=""></button>
@@ -741,7 +741,7 @@ const reel = document.getElementById('reel'), minis = [...document.querySelector
 const showReel = m => { reel.src = `assets/modele-${m}.mp4`; reel.poster = `assets/modele-${m}-poster.jpg`; reel.play().catch(() => {});
   minis.forEach(x => x.classList.toggle('on', x.dataset.m == m)); };
 minis.forEach(b => b.addEventListener('click', () => showReel(b.dataset.m)));
-reel.addEventListener('ended', () => { const cur = +document.querySelector('.mini.on').dataset.m; showReel(cur % 5 + 1); });
+reel.addEventListener('ended', () => { const i = minis.findIndex(x => x.classList.contains('on')); showReel(minis[(i + 1) % minis.length].dataset.m); });
 
 // bouton fixe mobile
 const mcta = document.getElementById('mcta'), prix = document.getElementById('prix');
