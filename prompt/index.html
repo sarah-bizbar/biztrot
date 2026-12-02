@@ -103,7 +103,7 @@ section{padding:80px 0;position:relative}
 .ticket .line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #c9c3b6;font-size:.93rem}
 .ticket .line span:last-child{color:#2d7a2d;font-weight:700;white-space:nowrap}
 .total{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px}
-.total .old{text-decoration:line-through;color:#999;font-size:1.15rem}
+.total .old{color:#999;font-size:1.15rem}
 .total .now{font-family:'Anton',sans-serif;font-size:3.2rem;color:var(--o);line-height:1}
 .cd{display:flex;justify-content:center;gap:8px;margin-top:14px}
 .cd div{background:#161616;border-radius:8px;padding:6px 10px;min-width:56px;text-align:center;line-height:1.1}
@@ -240,7 +240,7 @@ Mon identité : couleurs <span class="f">[tes codes couleur]</span>, polices <sp
 <section class="addition" id="prix">
   <div class="wrap c">
     <span class="pill rv">🧾 L'addition</span>
-    <h2 class="rv" style="margin-top:16px">Moins cher qu'un <span class="o">Spritz</span> 🍹</h2>
+    <h2 class="rv" style="margin-top:16px">Moins cher que tes <span class="o">sushis du dimanche</span> 🍣</h2>
     <p class="lead rv">Paiement unique, accès à vie. Et ton studio monté en moins d'une heure.</p>
     <div class="ticket rv">
       <div class="line"><span>✨ Le guide complet du studio (19 pages, 8 étapes)</span><span>inclus</span></div>
@@ -248,7 +248,7 @@ Mon identité : couleurs <span class="f">[tes codes couleur]</span>, polices <sp
       <div class="line"><span>💬 Le comptoir Discord</span><span>inclus</span></div>
       <div class="line"><span>🌙 La BIZ NIGHT (soirée digitale)</span><span>inclus</span></div>
       <div class="line"><span>🔥 Le challenge collectif</span><span>inclus</span></div>
-      <div class="total"><span class="old" data-prix="normal"></span><span class="now" data-prix="happy"></span></div>
+      <div class="total"><span class="old">ensuite <span data-prix="normal"></span></span><span class="now" data-prix="happy"></span></div>
       <div class="cd" id="cd"></div>
     </div>
     <div class="final-cta rv">
@@ -261,7 +261,7 @@ Mon identité : couleurs <span class="f">[tes codes couleur]</span>, polices <sp
 <footer>🪩 Le Biz Bar · <a href="https://www.instagram.com/leoni.bizbar" target="_blank" rel="noopener">@leoni.bizbar</a> · <a href="../index.html#legals">Mentions légales & CGV</a></footer>
 
 <script>
-const CONFIG = { prixNormal: 17, prixHappy: 7, finHappyHour: "2026-12-10T23:59:00" };
+const CONFIG = { prixNormal: 49, prixHappy: 26, finHappyHour: "2026-12-10T23:59:00" };
 const eur = n => n + ' €';
 document.querySelectorAll('[data-prix="normal"]').forEach(e => e.textContent = eur(CONFIG.prixNormal));
 document.querySelectorAll('[data-prix="happy"]').forEach(e => e.textContent = eur(CONFIG.prixHappy));

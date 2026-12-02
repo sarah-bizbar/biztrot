@@ -182,7 +182,7 @@ input[type=range]{width:100%;accent-color:var(--o);height:28px}
 .line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #c9c3b6;font-size:.95rem}
 .line span:last-child{color:#2d7a2d;font-weight:700;white-space:nowrap}
 .total{display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px}
-.total .old{text-decoration:line-through;color:#999;font-size:1.2rem}
+.total .old{color:#999;font-size:1.2rem}
 .total .now{font-family:'Anton',sans-serif;font-size:3.4rem;color:var(--o);line-height:1}
 .hhbox{margin-top:14px;background:#111;color:#fff;border-radius:10px;padding:12px 14px;text-align:center;font-size:.9rem}
 .cd{display:flex;justify-content:center;gap:10px;margin-top:8px}
@@ -258,7 +258,7 @@ footer a{color:#999}
 <div class="top"><div class="in">
   <div class="logo">🪩 LE BIZ <span class="o">BAR</span></div>
   <div class="hhwrap">
-    <div class="hh"><span class="dot"></span><span>C'est l'<b>HAPPY HOUR</b> : l'entrée à <b data-prix="happy"></b> au lieu de <s data-prix="normal"></s></span></div>
+    <div class="hh"><span class="dot"></span><span>C'est l'<b>HAPPY HOUR</b> : l'entrée à <b data-prix="happy"></b>, puis <span data-prix="normal"></span></span></div>
     <div class="hhcd" id="topcd"></div>
   </div>
   <a href="#prix" class="btn cta">🍸 J'entre</a>
@@ -274,7 +274,7 @@ footer a{color:#999}
       <h1>Le bar où les entrepreneuses arrêtent de <span class="k">galérer seules</span>.</h1>
       <p class="sub">Une communauté d'entrepreneuses bienveillantes, ambitieuses et solidaires, une BIZ NIGHT (soirée digitale en visio) chaque mois, des challenges collectifs pour passer à l'action ensemble, et la cuisine de ressources où je te prépare de quoi avancer pour de vrai. Avec, tout chaud sorti du four : <b>mon studio de création de contenus sur Claude</b>.</p>
       <a href="#prix" class="btn cta">🍸 Je prends ma place au comptoir</a>
-      <p class="price-mini"><s data-prix="normal"></s> <b data-prix="happy"></b> · paiement unique · accès à vie</p>
+      <p class="price-mini"><b data-prix="happy"></b> pendant l'happy hour, puis <span data-prix="normal"></span> · paiement unique · accès à vie</p>
     </div>
     <div class="ballwrap"><div class="hang"><div class="string"></div><canvas id="disco" aria-label="Boule à facettes qui tourne"></canvas></div></div>
   </div>
@@ -397,7 +397,7 @@ footer a{color:#999}
 <section id="prix" style="background:radial-gradient(ellipse at 50% 0%,rgba(252,79,0,.14),transparent 60%),#0f0f0f;border-top:1px solid var(--line)">
   <div class="wrap c rv">
     <span class="pill">🧾 L'addition</span>
-    <h2 style="margin-top:16px">Le prix ? Celui d'un <span class="o">cocktail</span> 🍸</h2>
+    <h2 style="margin-top:16px">Moins cher que tes <span class="o">sushis du dimanche</span> 🍣</h2>
     <p class="lead">Tu paies une seule fois. Pas d'abonnement, pas de mauvaise surprise. Et ta place au comptoir est à vie.</p>
   </div>
   <div class="wrap">
@@ -415,7 +415,7 @@ footer a{color:#999}
       <div class="line"><span>🔥 Le challenge collectif</span><span>inclus</span></div>
       <div class="line"><span>👩🏽‍🍳 La cuisine de ressources</span><span>inclus</span></div>
       <div class="line"><span>✨ Le guide du studio de création de contenus</span><span>inclus</span></div>
-      <div class="total"><div><div style="font-size:.8rem;letter-spacing:2px;color:#777">TOTAL</div><span class="old" data-prix="normal"></span></div><div class="now" data-prix="happy"></div></div>
+      <div class="total"><div><div style="font-size:.8rem;letter-spacing:2px;color:#777">TOTAL HAPPY HOUR</div><span class="old">ensuite <span data-prix="normal"></span></span></div><div class="now" data-prix="happy"></div></div>
       <div class="hhbox"><b class="o">🍸 HAPPY HOUR</b> <span id="hhtxt">pour un temps limité</span><div class="cd" id="cd" style="display:none"><div><b id="cdj">0</b><small>jours</small></div><div><b id="cdh">0</b><small>heures</small></div><div><b id="cdm">0</b><small>min</small></div><div><b id="cds">0</b><small>sec</small></div></div></div>
       <a href="#" class="btn pay">🍻 J'entre au Biztrot</a>
       <div class="foot">Paiement unique · Accès immédiat · Accès à vie</div>
@@ -496,7 +496,7 @@ footer a{color:#999}
         <p style="color:#bbb;max-width:520px">En 2027, tu peux être exactement au même point. Ou avancer entourée d'entrepreneuses aussi déterminées (et cool) que toi.</p>
         <p class="neon" style="font-size:clamp(2.4rem,7vw,4rem);margin:18px 0">CHEERS ! 🥂</p>
         <a href="#" class="btn pay">🍸 J'entre pour <span data-prix="happy"></span></a>
-        <p class="under">au lieu de <s data-prix="normal"></s> · paiement unique · accès à vie</p>
+        <p class="under">puis <span data-prix="normal"></span> après l'happy hour · paiement unique · accès à vie</p>
       </div>
       <div class="door l"><div class="pl"><span>🍻</span>POUSSE</div></div>
       <div class="door r"><div class="pl"><span>🪩</span>LA PORTE</div></div>
@@ -562,8 +562,8 @@ footer a{color:#999}
 <script>
 /* ===================== ⚙️ RÉGLAGES ===================== */
 const CONFIG = {
-  prixNormal: 17,            // prix normal, paiement unique (en €)
-  prixHappy: 7,              // prix happy hour (en €)
+  prixNormal: 49,            // prix normal, paiement unique (en €)
+  prixHappy: 26,             // prix happy hour (en €)
   finHappyHour: "2026-12-10T23:59:00",       // ex : "2026-12-15T23:59:00" pour afficher un compte à rebours ; null = « pour un temps limité »
   lienPaiement: "paiement/index.html",  // page de paiement avec le bouton Stripe (mettre "#" pour revenir à la simulation de test)
   lienAppel: "https://ig.me/m/leoni.bizbar",  // ouvre directement une conversation Instagram avec @leoni.bizbar
