@@ -258,7 +258,7 @@ footer a{color:#999}
 <div class="top"><div class="in">
   <div class="logo">🪩 LE BIZ <span class="o">BAR</span></div>
   <div class="hhwrap">
-    <div class="hh"><span class="dot"></span><span>C'est l'<b>HAPPY HOUR</b> : l'entrée à <b data-prix="happy"></b>, puis <span data-prix="normal"></span></span></div>
+    <div class="hh"><span class="dot"></span><span>L'<b>HAPPY HOUR</b> joue les prolongations jusqu'à Noël 🎄 : l'entrée à <b data-prix="happy"></b>, puis <span data-prix="normal"></span></span></div>
     <div class="hhcd" id="topcd"></div>
   </div>
   <a href="#prix" class="btn cta">🍸 J'entre</a>
@@ -564,7 +564,7 @@ footer a{color:#999}
 const CONFIG = {
   prixNormal: 49,            // prix normal, paiement unique (en €)
   prixHappy: 26,             // prix happy hour (en €)
-  finHappyHour: "2026-12-10T23:59:00",       // ex : "2026-12-15T23:59:00" pour afficher un compte à rebours ; null = « pour un temps limité »
+  finHappyHour: "2026-12-25T23:59:00",       // ex : "2026-12-15T23:59:00" pour afficher un compte à rebours ; null = « pour un temps limité »
   lienPaiement: "paiement/index.html",  // page de paiement avec le bouton Stripe (mettre "#" pour revenir à la simulation de test)
   lienAppel: "https://ig.me/m/leoni.bizbar",  // ouvre directement une conversation Instagram avec @leoni.bizbar
                              // Dans Stripe, règle la page après paiement du bouton sur l'adresse de la page « merci »
@@ -586,7 +586,7 @@ document.getElementById('lien-appel').href = CONFIG.lienAppel;
 // compte à rebours happy hour
 if (CONFIG.finHappyHour) {
   const end = new Date(CONFIG.finHappyHour).getTime(), cd = document.getElementById('cd');
-  cd.style.display = 'flex'; document.getElementById('hhtxt').textContent = 'se termine dans';
+  cd.style.display = 'flex'; document.getElementById('hhtxt').textContent = 'joue les prolongations jusqu\'à Noël 🎄 Fin dans';
   const top = document.getElementById('topcd'), p2 = n => String(n).padStart(2, '0');
   const tickTop = () => { let s = Math.max(0, Math.floor((end - Date.now()) / 1000));
     const j = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
